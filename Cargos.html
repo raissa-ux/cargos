@@ -1,0 +1,234 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Dashboard de Cargos | Loja Automotiva</title>
+    <!-- Carregamento do Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Configuração personalizada do Tailwind para fonte Inter -->
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Inter:wght@100..900&display=swap');
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: #f7fafc; /* Light gray background */
+        }
+    </style>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        'primary-blue': '#06B6D4', // Tailwind cyan-500
+                        'accent-light': '#F0FDFA', // Tailwind cyan-50 for backgrounds
+                    }
+                }
+            }
+        }
+    </script>
+</head>
+<!-- Removendo o padding superior extra que compensava a logo fixa. -->
+<body class="min-h-screen p-4 sm:p-8">
+
+    <!-- Header Principal -->
+    <header class="text-center mb-10 p-6 bg-white shadow-xl rounded-2xl max-w-5xl mx-auto">
+        <h1 class="text-3xl sm:text-4xl font-extrabold text-gray-800 mb-2">
+            Estrutura de Equipe: Loja de Veículos
+        </h1>
+        <p class="text-lg text-gray-500">
+            Responsabilidades e Requisitos Essenciais para o Sucesso Operacional.
+        </p>
+    </header>
+
+    <!-- Container Principal dos Cargos -->
+    <main class="max-w-7xl mx-auto space-y-12">
+
+        <!-- Componente de Cartão de Cargo Reutilizável -->
+        <!-- Função para gerar o cartão de cargo -->
+        <script>
+            /**
+             * Gera o HTML para um cartão de cargo.
+             * @param {string} title Título do cargo.
+             * @param {string} description Descrição da função.
+             * @param {Array<string>} responsibilities Lista de responsabilidades.
+             * @param {Array<string>} requirements Lista de requisitos.
+             * @param {string} icon Icone Lucide ou FontAwesome (Aqui usaremos apenas texto/emojis por simplificação)
+             * @param {string} accentColor Cor de destaque (ex: text-primary-blue-600)
+             */
+            function generateRoleCard(title, description, responsibilities, requirements, accentColor) {
+                const responsibilitiesHtml = responsibilities.map(item => `
+                    <li class="flex items-start mb-2">
+                        <svg class="w-5 h-5 text-green-500 flex-shrink-0 mr-2 mt-1" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"></path></svg>
+                        <span class="text-gray-700">${item}</span>
+                    </li>
+                `).join('');
+
+                const requirementsHtml = requirements.map(item => `
+                    <li class="flex items-start mb-2">
+                        <svg class="w-5 h-5 text-primary-blue flex-shrink-0 mr-2 mt-1" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 10V3L4 14h7v7l9-11h-7z"></path></svg>
+                        <span class="text-gray-700 font-medium">${item}</span>
+                    </li>
+                `).join('');
+
+                return `
+                    <article class="bg-white p-6 sm:p-8 rounded-2xl shadow-lg border-t-4 ${accentColor} transition-shadow duration-300 hover:shadow-2xl">
+                        <h2 class="text-2xl sm:text-3xl font-bold mb-2 text-gray-800 flex items-center">
+                            ${title}
+                        </h2>
+                        <p class="text-sm italic text-gray-500 mb-6">${description}</p>
+
+                        <div class="grid md:grid-cols-2 gap-8">
+                            <!-- Responsabilidades -->
+                            <div class="p-4 rounded-xl bg-accent-light border-l-4 border-green-500">
+                                <h3 class="text-xl font-semibold mb-4 text-green-700 flex items-center">
+                                    <svg class="w-6 h-6 mr-2" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5H7a2 2 0 00-2 2v12a2 2 0 002 2h10a2 2 0 002-2V7a2 2 0 00-2-2h-2M9 5a2 2 0 002 2h2a2 2 0 002-2M9 5a2 2 0 012-2h2a2 2 0 012 2"></path></svg>
+                                    O Que Deve Fazer (Responsabilidades)
+                                </h3>
+                                <ul class="space-y-3">
+                                    ${responsibilitiesHtml}
+                                </ul>
+                            </div>
+
+                            <!-- Requisitos -->
+                            <div class="p-4 rounded-xl bg-primary-blue/10 border-l-4 border-primary-blue">
+                                <h3 class="text-xl font-semibold mb-4 text-primary-blue flex items-center">
+                                    <svg class="w-6 h-6 mr-2" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12l2 2 4-4m5.618-4.016A11.955 11.955 0 0112 2.944a11.955 11.955 0 01-8.618 3.04A12.008 12.008 0 002 15c0 4.69 3.06 8.52 7.5 9.87l.08.02A12.02 12.02 0 0012 24c4.44 0 7.92-3.86 7.92-8.5l-.01-.01A11.955 11.955 0 0113 2.944z"></path></svg>
+                                    O Que Precisa Ter (Requisitos)
+                                </h3>
+                                <ul class="space-y-3">
+                                    ${requirementsHtml}
+                                </ul>
+                            </div>
+                        </div>
+                    </article>
+                `;
+            }
+
+            // Dados dos Cargos
+            const rolesData = [
+                {
+                    title: "1. Vendedor(a) de Veículos",
+                    description: "O profissional responsável por conduzir o cliente até o fechamento da compra, oferecendo uma experiência consultiva e completa.",
+                    responsibilities: [
+                        "Atendimento e Venda Consultiva (presencial e online).",
+                        "Demonstração e Test Drive (seguro e informativo).",
+                        "Negociação e Fechamento (valores, condições, financiamentos e avaliação de trocas).",
+                        "Pós-Venda (garantir satisfação e buscar fidelização/referências).",
+                        "Prospecção Ativa (redes sociais, networking) em parceria com o SDR.",
+                        "Auxílio na Documentação para financiamento/compra."
+                    ],
+                    requirements: [
+                        "Conhecimento Profundo do Produto (técnicos, comparativos, diferenciais).",
+                        "Habilidade de Comunicação e Persuasão (escuta ativa e contorno de objeções).",
+                        "Técnicas de Vendas e Negociação (domínio de métodos como SPIN Selling).",
+                        "Organização e Gestão de Tempo (gerenciar carteira e múltiplos processos).",
+                        "Orientação para Resultados (foco em metas e ambição).",
+                        "Informática Básica, CRM e CNH Cat. B (diferencial)."
+                    ],
+                    accent: 'border-primary-blue'
+                },
+                {
+                    title: "2. SDR (Sales Development Representative) - Pré-Vendas",
+                    description: "É a 'ponte' entre o Marketing e o Vendedor. Sua função é qualificar os leads para garantir que o tempo do Vendedor seja investido apenas em oportunidades reais.",
+                    responsibilities: [
+                        "Qualificação de Leads (entender real intenção de compra e perfil).",
+                        "Aplicação de Roteiro (BANT/GPCT) para qualificação detalhada.",
+                        "Agendamento e Transição (passagem de bastão) para o Vendedor, com resumo detalhado.",
+                        "Nutrição de Leads Desqualificados (encaminhar materiais informativos).",
+                        "Pesquisa sobre o perfil do cliente e o mercado automotivo."
+                    ],
+                    requirements: [
+                        "Comunicação Telefônica e Digital (excelente verbal e escrita, foco em rapport).",
+                        "Resiliência e Persistência (lidar constantemente com 'nãos').",
+                        "Conhecimento do Processo de Vendas (entendimento do funil).",
+                        "Organização e CRM (gerenciar alto volume de contatos e manter dados atualizados).",
+                        "Visão Analítica (sugerir melhorias no processo de pré-vendas)."
+                    ],
+                    accent: 'border-yellow-500'
+                },
+                {
+                    title: "3. Financeiro / Analista Financeiro",
+                    description: "Cargo crucial para a saúde financeira, responsável pela gestão do dinheiro e pelo controle de todos os fluxos financeiros da empresa.",
+                    responsibilities: [
+                        "Contas a Pagar e a Receber (controle diário de entradas e saídas).",
+                        "Fluxo de Caixa (elaborar e monitorar projeções futuras e liquidez).",
+                        "Conciliação Bancária (conferir extratos e registros internos).",
+                        "Relatórios e Análise (DRE, balancetes simples, margem de lucro por veículo).",
+                        "Gestão de Comissões e Custos (cálculo de comissões e controle de custos de estoque).",
+                        "Relacionamento com Bancos/Financiadoras (operações de crédito)."
+                    ],
+                    requirements: [
+                        "Formação (Desejável): Adm, Contábeis ou Economia.",
+                        "Excel Avançado (domínio de planilhas, relatórios e projeções).",
+                        "Conhecimento Contábil/Fiscal (emissão de NF, impostos).",
+                        "Organização e Atenção a Detalhes (rigor e precisão com números e prazos).",
+                        "Ética e Confidencialidade (lidar com informações sensíveis).",
+                        "Noções de Operações Financeiras (financiamentos, taxas, cálculo de parcelas)."
+                    ],
+                    accent: 'border-red-500'
+                },
+                {
+                    title: "4. Gerente Geral (Loja de Veículos)",
+                    description: "O líder da operação, responsável por supervisionar todas as áreas, garantindo que a loja atinja suas metas de lucratividade e excelência operacional.",
+                    responsibilities: [
+                        "Gestão de Pessoas e Liderança (contratar, treinar, motivar, feedback).",
+                        "Definição de Metas e Orçamento (estabelecer metas e garantir rentabilidade).",
+                        "Gestão de Estoque e Compras (supervisionar aquisição, precificação e giro).",
+                        "Melhoria de Processos (otimizar fluxo do atendimento ao pós-venda).",
+                        "Relacionamento com Clientes Chave (última instância de resolução de problemas)."
+                    ],
+                    requirements: [
+                        "Experiência Comprovada em Gestão (histórico de sucesso no varejo/automotivo).",
+                        "Visão Estratégica e de Negócios (análise de mercado e definição de crescimento).",
+                        "Conhecimento Aprofundado do Mercado Automotivo (avaliação de trocas, leilões, financiamentos).",
+                        "Habilidade Analítica (interpretar relatórios financeiros e KPIs de vendas).",
+                        "Liderança e Influência (inspirar a equipe e comunicar a visão da empresa)."
+                    ],
+                    accent: 'border-green-500'
+                },
+                {
+                    title: "5. Analista de Marketing Digital",
+                    description: "Profissional essencial para gerar o fluxo de leads qualificados, responsável por toda a presença digital da loja.",
+                    responsibilities: [
+                        "Gestão de Tráfego Pago (Planejar, executar e otimizar Google Ads e Meta Ads).",
+                        "SEO e Conteúdo (otimizar o site, coordenar fotos/vídeos/descrições de estoque).",
+                        "Mídias Sociais e Reputação Online (engajamento e gestão de avaliações).",
+                        "Gestão de Leads (integrar leads do Marketing ao CRM, maximizando conversão).",
+                        "Análise de Performance (monitorar CPL e ROI com Google Analytics)."
+                    ],
+                    requirements: [
+                        "Domínio de Plataformas de Anúncios (Experiência e certificações em Google Ads e Meta Ads).",
+                        "Conhecimento Técnico em SEO/SEM (aumentar tráfego orgânico).",
+                        "Pensamento Orientado a Dados (usar métricas para justificar investimentos).",
+                        "Conhecimento de Inbound Marketing (funis de atração e nutrição).",
+                        "Criatividade e Estética Visual (criar materiais atrativos)."
+                    ],
+                    accent: 'border-indigo-500'
+                }
+            ];
+
+            window.onload = () => {
+                const mainContainer = document.querySelector('main');
+                if (mainContainer) {
+                    rolesData.forEach(role => {
+                        mainContainer.innerHTML += generateRoleCard(
+                            role.title,
+                            role.description,
+                            role.responsibilities,
+                            role.requirements,
+                            role.accent
+                        );
+                    });
+                }
+            };
+        </script>
+
+    </main>
+    
+    <!-- Footer Simples -->
+    <footer class="mt-12 text-center text-gray-400 text-sm p-4">
+        Dashboard Gerado para Estrutura Organizacional Automotiva
+    </footer>
+
+</body>
+</html>
